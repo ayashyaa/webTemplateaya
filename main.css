@@ -1,0 +1,410 @@
+
+
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: rgb(255, 248, 240);
+  margin: 0;
+  padding: 0;
+  padding-top: 70px;
+}
+
+section {
+  width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+
+h2 {
+  margin-bottom: 1rem;
+  font-size: 2rem;
+  color: #222;
+  border-bottom: 2px solid #D1495B;
+  display: inline-block;
+  padding-bottom: 0.3rem;
+}
+
+h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: #444;
+}
+
+
+
+
+/* navigation bar  */
+
+/* 1. Стили для внешнего контейнера (Header), оставляем ваши стили позиционирования */
+#top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9999; 
+  background: #003D5B;
+  padding: 1rem;
+}
+
+/* Стили для логотипа */
+.logo {
+    color: rgb(255, 248, 240);
+    font-size: 1.5em; 
+    font-weight: bold;
+    text-decoration: none;
+    /* Убедимся, что <a> внутри .logo тоже имеет нужный цвет */
+}
+
+/* ДОПОЛНИТЬ: Переопределение фона Bootstrap на ваш цвет */
+.navbar {
+    background-color: #003D5B !important; 
+    /* !important нужен, чтобы перебить встроенный фон Bootstrap. */
+}
+
+
+/* Ваши стили для ссылок (с небольшим изменением: убрал margin-right, так как теперь есть gap) */
+.nav_links {
+  color: rgb(255, 248, 240);
+  font-weight: 500;
+  text-decoration: none;
+  /* margin-right: 10px; -- УДАЛЕНО, заменено на gap в .nav-links-container */
+}
+
+.nav_links:hover {
+  color: #D1495B;
+}
+
+
+
+
+
+
+
+/* Hero section */
+#hero {
+  position: relative;
+  width: 80%;
+  height: 400px; /* секция фиксированной высоты */
+  background: url('background.jpeg') no-repeat center center/cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; /* чтобы затемнение не выходило за пределы */
+}
+
+/* затемнение фона */
+#hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4); /* ← именно это затемняет фото */
+  z-index: 0;
+}
+
+/* Текстовый блок */
+.hero-content {
+  position: absolute; 
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  max-width: 80%;  
+  z-index: 1;      /* текст поверх overlay */
+  color: white;
+}
+
+/* Заголовок */
+#hero h1 {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+/* Подзаголовок */
+#hero p {
+  font-size: 1.3rem;
+}
+
+/* 📱 Адаптив под мобильные устройства */
+@media (max-width: 768px) {
+  #hero h1 {
+    font-size: 2rem;
+  }
+  #hero p {
+    font-size: 1rem;
+  }
+}
+
+
+
+
+
+/* Services Section */
+#services {
+  padding: 50px 10%;
+  text-align: center;
+  background: #f9f9f9;
+}
+
+#services h2 {
+  font-size: 2.2rem;
+  margin-bottom: 30px;
+}
+
+/* Container with flexbox */
+.card-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px; 
+  flex-wrap: wrap;
+}
+
+/* Card styles */
+.card {
+  flex: 1 1 calc(33.333% - 20px); /* 3 в ряд */
+  min-width: 250px;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card h3 {
+  font-size: 1.5rem;
+  margin: 15px;
+}
+
+.card p {
+  font-size: 1rem;
+  margin: 0 15px 15px;
+  flex-grow: 1;
+}
+
+.card button {
+  margin: 15px;
+  padding: 10px 15px;
+  border: none;
+  background: #333;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.card button:hover {
+  background: #555;
+}
+
+/* Hover эффект */
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* 📟 Планшеты: 2 карточки */
+@media (max-width: 1024px) {
+  .card {
+    flex: 1 1 calc(50% - 20px);
+  }
+}
+
+/* 📱 Мобильные: 1 карточка */
+@media (max-width: 768px) {
+  .card {
+    flex: 1 1 100%;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+.why-choose-us {
+  width: 1200px;
+  margin: 3rem auto;
+  padding: 2rem 1rem;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.why-choose-us h2 {
+  text-align: center;
+  font-size: 2rem;
+  color: #222;
+  margin-bottom: 2rem;
+  border-bottom: none;
+}
+
+.choose-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  text-align: left;
+}
+
+.choose-text {
+  flex: 1;
+}
+
+.choose-text h3 {
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  color: #003D5B;
+  font-size: 1.3rem;
+}
+
+.choose-text p {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  color: #444;
+}
+
+.choose-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.choose-image img {
+  max-width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+
+
+
+
+
+.portfolio {
+  margin: 3rem auto;
+  text-align: center;
+}
+
+.portfolio h2 {
+  margin-bottom: 2rem;
+  font-size: 2rem;
+  color: #222;
+  border-bottom: none;
+}
+
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-gap: 20px;
+}
+
+.portfolio-grid img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+
+
+
+
+
+
+
+form {
+  background: #00798C;
+  padding: 2rem;
+  color: rgb(255, 248, 240);
+  border-radius: 8px;
+}
+
+form fieldset {
+  border: none;
+  margin-bottom: 1.5rem;
+}
+
+form legend {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+form label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 500;
+}
+
+form input,
+form select,
+form textarea {
+  width: 100%;
+  padding: 0.6rem;
+  margin-bottom: 1rem;
+  border: 1px solid rgb(255, 248, 240);
+  border-radius: 4px;
+}
+
+form button {
+  background: #D1495B;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 4px;
+  cursor: pointer;
+  color: rgb(255, 248, 240);
+}
+
+form button:hover {
+  background: #a83847;
+}
+
+textarea {
+  resize: vertical;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  background: #003D5B;
+  color: rgb(255, 248, 240);
+  margin-top: 3rem;
+}
+
+footer nav {
+  margin-top: 0.5rem;
+}
+
+footer nav a {
+  color: #D1495B;
+  margin: 0 0.5rem;
+  text-decoration: none;
+}
+
+
+
+
+
